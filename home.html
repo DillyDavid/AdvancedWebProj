@@ -1,0 +1,451 @@
+{% extends "base.html" %} {% load static %} {% block title %}Cybersecurity
+Incident Response Hub{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center min-vh-75">
+      <div class="col-lg-8 mx-auto text-center text-white">
+        <h1 class="display-3 fw-bold mb-4 animate-fade-in">
+          Cybersecurity Incident Response Hub
+        </h1>
+        <p class="lead mb-5 animate-slide-up">
+          Your comprehensive guide to effective incident response, threat
+          analysis, and cybersecurity best practices.
+        </p>
+        <div
+          class="d-flex flex-column flex-sm-row gap-3 justify-content-center animate-slide-up"
+        >
+          <a
+            href="#explore"
+            class="btn btn-primary btn-lg px-5 py-3 rounded-pill"
+          >
+            <i class="fas fa-rocket me-2"></i>Explore Now
+          </a>
+          <a
+            href="#learn-more"
+            class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill"
+          >
+            <i class="fas fa-play-circle me-2"></i>Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Animated Background Elements -->
+  <div class="hero-decoration">
+    <div class="floating-icon" style="top: 20%; left: 10%; animation-delay: 0s">
+      <i class="fas fa-shield-alt"></i>
+    </div>
+    <div
+      class="floating-icon"
+      style="top: 60%; right: 15%; animation-delay: 2s"
+    >
+      <i class="fas fa-lock"></i>
+    </div>
+    <div
+      class="floating-icon"
+      style="bottom: 20%; left: 20%; animation-delay: 4s"
+    >
+      <i class="fas fa-bug"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Stats Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <div class="stat-item">
+          <h3 class="display-4 fw-bold text-primary mb-2">500+</h3>
+          <p class="text-muted">Case Studies</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="stat-item">
+          <h3 class="display-4 fw-bold text-success mb-2">95%</h3>
+          <p class="text-muted">Success Rate</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="stat-item">
+          <h3 class="display-4 fw-bold text-warning mb-2">24/7</h3>
+          <p class="text-muted">Monitoring</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="stat-item">
+          <h3 class="display-4 fw-bold text-danger mb-2">100+</h3>
+          <p class="text-muted">Expert Tools</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Content Carousel -->
+<section class="py-5" id="explore">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto text-center">
+        <h2 class="display-5 fw-bold mb-4">Featured Content</h2>
+        <p class="lead text-muted">
+          Discover our latest case studies, tools, and resources
+        </p>
+      </div>
+    </div>
+
+    <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#featuredCarousel"
+          data-bs-slide-to="0"
+          class="active"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#featuredCarousel"
+          data-bs-slide-to="1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#featuredCarousel"
+          data-bs-slide-to="2"
+        ></button>
+      </div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-virus fa-3x text-danger"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">
+                    Advanced Persistent Threats
+                  </h5>
+                  <p class="card-text text-muted">
+                    Learn how to detect and respond to sophisticated, long-term
+                    cyber attacks targeting your organization.
+                  </p>
+                  <a
+                    href="{% url 'common_threats' %}"
+                    class="btn btn-outline-danger"
+                  >
+                    <i class="fas fa-arrow-right me-2"></i>Learn More
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-tools fa-3x text-primary"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Incident Response Tools</h5>
+                  <p class="card-text text-muted">
+                    Access our comprehensive toolkit for effective incident
+                    detection, analysis, and remediation.
+                  </p>
+                  <a
+                    href="{% url 'tools_resources' %}"
+                    class="btn btn-outline-primary"
+                  >
+                    <i class="fas fa-arrow-right me-2"></i>View Tools
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-brain fa-3x text-warning"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Quiz Simulator</h5>
+                  <p class="card-text text-muted">
+                    Test your cybersecurity knowledge with our interactive quiz
+                    and track your progress over time.
+                  </p>
+                  <a
+                    href="{% url 'simulator' %}"
+                    class="btn btn-outline-warning"
+                  >
+                    <i class="fas fa-play me-2"></i>Start Quiz
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-network-wired fa-3x text-info"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Network Security</h5>
+                  <p class="card-text text-muted">
+                    Master network-based incident response techniques and
+                    intrusion detection strategies.
+                  </p>
+                  <a href="#" class="btn btn-outline-info">
+                    <i class="fas fa-arrow-right me-2"></i>Learn More
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-search fa-3x text-warning"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Digital Forensics</h5>
+                  <p class="card-text text-muted">
+                    Explore digital forensics methodologies and evidence
+                    collection best practices.
+                  </p>
+                  <a href="#" class="btn btn-outline-warning">
+                    <i class="fas fa-arrow-right me-2"></i>Investigate
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-graduation-cap fa-3x text-purple"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Training & Certification</h5>
+                  <p class="card-text text-muted">
+                    Enhance your skills with our comprehensive training programs
+                    and certification paths.
+                  </p>
+                  <a href="#" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-right me-2"></i>Get Certified
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-chart-line fa-3x text-success"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Threat Intelligence</h5>
+                  <p class="card-text text-muted">
+                    Stay ahead of emerging threats with our real-time threat
+                    intelligence feeds and analysis.
+                  </p>
+                  <a href="#" class="btn btn-outline-success">
+                    <i class="fas fa-arrow-right me-2"></i>View Intelligence
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-users fa-3x text-primary"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Community Forum</h5>
+                  <p class="card-text text-muted">
+                    Connect with fellow security professionals and share
+                    experiences in our community forum.
+                  </p>
+                  <a
+                    href="{% url 'feedback' %}"
+                    class="btn btn-outline-primary"
+                  >
+                    <i class="fas fa-arrow-right me-2"></i>Join Discussion
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card border-0 shadow-sm h-100 hover-card">
+                <div class="card-body p-4">
+                  <div class="mb-3">
+                    <i class="fas fa-mobile-alt fa-3x text-danger"></i>
+                  </div>
+                  <h5 class="card-title fw-bold">Mobile Security</h5>
+                  <p class="card-text text-muted">
+                    Address mobile device security incidents and implement
+                    mobile-specific response procedures.
+                  </p>
+                  <a href="#" class="btn btn-outline-danger">
+                    <i class="fas fa-arrow-right me-2"></i>Secure Mobile
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#featuredCarousel"
+        data-bs-slide="prev"
+        style="
+          width: 5%;
+          background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent);
+        "
+      >
+        <span
+          class="carousel-control-prev-icon"
+          style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5))"
+        ></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#featuredCarousel"
+        data-bs-slide="next"
+        style="
+          width: 5%;
+          background: linear-gradient(270deg, rgba(0, 0, 0, 0.3), transparent);
+        "
+      >
+        <span
+          class="carousel-control-next-icon"
+          style="filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5))"
+        ></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Incident Response Process -->
+<section class="py-5 bg-light" id="learn-more">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto text-center">
+        <h2 class="display-5 fw-bold mb-4">Incident Response Process</h2>
+        <p class="lead text-muted">
+          Follow our structured approach to effective incident response
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="process-step text-center">
+          <div class="step-icon mb-3">
+            <div class="icon-circle bg-primary">
+              <i class="fas fa-shield-alt text-white"></i>
+            </div>
+            <div class="step-number">1</div>
+          </div>
+          <h5 class="fw-bold mb-3">Preparation</h5>
+          <p class="text-muted">
+            Establish policies, procedures, and response capabilities before
+            incidents occur.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="process-step text-center">
+          <div class="step-icon mb-3">
+            <div class="icon-circle bg-warning">
+              <i class="fas fa-search text-white"></i>
+            </div>
+            <div class="step-number">2</div>
+          </div>
+          <h5 class="fw-bold mb-3">Identification</h5>
+          <p class="text-muted">
+            Detect and analyze potential security incidents through monitoring
+            and alerts.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="process-step text-center">
+          <div class="step-icon mb-3">
+            <div class="icon-circle bg-danger">
+              <i class="fas fa-lock text-white"></i>
+            </div>
+            <div class="step-number">3</div>
+          </div>
+          <h5 class="fw-bold mb-3">Containment</h5>
+          <p class="text-muted">
+            Isolate affected systems to prevent further damage and preserve
+            evidence.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="process-step text-center">
+          <div class="step-icon mb-3">
+            <div class="icon-circle bg-success">
+              <i class="fas fa-tools text-white"></i>
+            </div>
+            <div class="step-number">4</div>
+          </div>
+          <h5 class="fw-bold mb-3">Eradication & Recovery</h5>
+          <p class="text-muted">
+            Remove threats, restore systems, and return to normal operations
+            securely.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h3 class="fw-bold mb-3">
+          Ready to enhance your incident response capabilities?
+        </h3>
+        <p class="lead mb-0">
+          Join thousands of security professionals who trust our platform for
+          comprehensive incident response training and resources.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        {% if user.is_authenticated %}
+        <a
+          href="{% url 'profile' %}"
+          class="btn btn-light btn-lg px-5 py-3 rounded-pill"
+        >
+          <i class="fas fa-user me-2"></i>My Profile
+        </a>
+        {% else %}
+        <a
+          href="{% url 'login' %}"
+          class="btn btn-light btn-lg px-5 py-3 rounded-pill"
+        >
+          <i class="fas fa-rocket me-2"></i>Get Started
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

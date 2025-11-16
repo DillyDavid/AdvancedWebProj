@@ -1,0 +1,236 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Tools & Resources -
+Cyber IR Hub{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/styles.css' %}" />
+{% endblock %} {% block content %}
+<!-- Hero Section -->
+<div class="hero5 py-5 text-center">
+  <div class="container">
+    <h1 class="display-4">Tools & Resources</h1>
+    <p class="lead">
+      Essential cybersecurity tools and learning resources to aid incident
+      response.
+    </p>
+  </div>
+</div>
+
+<!-- Enhanced Tools Section -->
+<section class="tool-section">
+  <div class="container">
+    <h2 class="text-center mb-5">Recommended Tools</h2>
+    <div class="tool-grid">
+      <div class="tool-entry">
+        <h5>Wireshark</h5>
+        <p>
+          Network protocol analyzer for capturing and inspecting real-time
+          traffic.
+        </p>
+        <a
+          href="{% static 'core/downloads/wireshark-guide.pdf' %}"
+          class="btn btn-sm btn-outline-primary mt-2"
+          download
+          >Download Guide</a
+        >
+      </div>
+      <div class="tool-entry">
+        <h5>Snort</h5>
+        <p>
+          Powerful IDS/IPS tool for analyzing real-time network traffic and
+          blocking threats.
+        </p>
+        <a
+          href="{% static 'core/downloads/snort-setup.pdf' %}"
+          class="btn btn-sm btn-outline-primary mt-2"
+          download
+          >Download Setup Guide</a
+        >
+      </div>
+      <div class="tool-entry">
+        <h5>VirusTotal</h5>
+        <p>
+          Multi-engine file and URL scanner to quickly detect malicious content.
+        </p>
+        <a
+          href="{% static 'core/downloads/virustotal-howto.pdf' %}"
+          class="btn btn-sm btn-outline-primary mt-2"
+          download
+          >Download Tutorial</a
+        >
+      </div>
+    </div>
+
+    <h3 class="mt-5">Learning Resources</h3>
+    <ul class="learning-links">
+      <li>
+        <a href="https://www.nist.gov/cyberframework" target="_blank"
+          >NIST Cybersecurity Framework</a
+        >
+      </li>
+      <li>
+        <a href="https://www.cisa.gov" target="_blank"
+          >CISA Incident Response Guidance</a
+        >
+      </li>
+      <li><a href="https://owasp.org" target="_blank">OWASP Project</a></li>
+      <li>
+        <a href="https://www.cybrary.it" target="_blank"
+          >Cybrary Online Training</a
+        >
+      </li>
+    </ul>
+
+    <a href="{% url 'simulator' %}" class="btn btn-success mt-4"
+      >Test Your Knowledge</a
+    >
+  </div>
+</section>
+
+<!-- Case Studies Section -->
+<section class="case-study-section">
+  <div class="container">
+    <h2 class="text-center mb-5">Case Studies</h2>
+    <div class="case-grid">
+      {% for case_study in case_studies %}
+      <div class="case-box">
+        <h5>{{ case_study.title }}</h5>
+        <p>{{ case_study.description|truncatewords:20 }}</p>
+        <small class="text-muted"
+          >Uploaded by: {{ case_study.uploaded_by.username }} | {{
+          case_study.uploaded_at|date:"M d, Y" }}</small
+        >
+        <br />
+        <a
+          href="{{ case_study.file.url }}"
+          class="btn btn-sm btn-outline-success mt-2"
+          target="_blank"
+          >View Case Study</a
+        >
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p>No approved case studies available yet.</p>
+      </div>
+      {% endfor %}
+
+      <!-- Static case studies for demo -->
+      <div class="case-box">
+        <h5>Healthcare Data Breach Response</h5>
+        <p>
+          A hospital network overcame a major ransomware attack, restoring
+          patient services with minimal downtime.
+        </p>
+        <a
+          href="{% static 'core/downloads/healthcare-breach.pdf' %}"
+          class="btn btn-sm btn-outline-success mt-2"
+          download
+          >Download PDF</a
+        >
+      </div>
+      <div class="case-box">
+        <h5>Financial Institution Phishing Mitigation</h5>
+        <p>
+          A bank successfully thwarted a targeted phishing campaign using
+          proactive monitoring and employee training.
+        </p>
+        <a
+          href="{% static 'core/downloads/finance-phishing.pdf' %}"
+          class="btn btn-sm btn-outline-success mt-2"
+          download
+          >Download PDF</a
+        >
+      </div>
+      <div class="case-box">
+        <h5>Retail Breach Containment Strategy</h5>
+        <p>
+          Retail IT teams detected unauthorized lateral movement, isolating
+          affected endpoints within minutes.
+        </p>
+        <a
+          href="{% static 'core/downloads/retail-containment.pdf' %}"
+          class="btn btn-sm btn-outline-success mt-2"
+          download
+          >Download PDF</a
+        >
+      </div>
+      <div class="case-box">
+        <h5>Municipal Incident Response Modernization</h5>
+        <p>
+          A city government revamped its incident response protocol after a
+          simulated attack revealed major gaps.
+        </p>
+        <a
+          href="{% static 'core/downloads/municipal-response.pdf' %}"
+          class="btn btn-sm btn-outline-success mt-2"
+          download
+          >Download PDF</a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Upload Section - Only for authenticated users -->
+{% if user.is_authenticated %}
+<section class="upload-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Contribute a Case Study</h2>
+    <p class="text-center">
+      Have a valuable incident response case study? Upload it here to share with
+      the community.
+    </p>
+
+    {% if messages %} {% for message in messages %}
+    <div
+      class="alert alert-{{ message.tags }} alert-dismissible fade show"
+      role="alert"
+    >
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %} {% endif %}
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label"
+              >Title</label
+            >
+            {{ form.title }}
+          </div>
+          <div class="mb-3">
+            <label for="{{ form.description.id_for_label }}" class="form-label"
+              >Description</label
+            >
+            {{ form.description }}
+          </div>
+          <div class="mb-3">
+            <label for="{{ form.file.id_for_label }}" class="form-label"
+              >File</label
+            >
+            {{ form.file }}
+            <div class="form-text">Accepted formats: PDF, DOC, DOCX</div>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary">
+              Upload Case Study
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="upload-section">
+  <div class="container">
+    <h2 class="text-center mb-4">Contribute a Case Study</h2>
+    <p class="text-center">
+      <a href="{% url 'login' %}" class="btn btn-primary">Login</a> to upload
+      and share your case studies with the community.
+    </p>
+  </div>
+</section>
+{% endif %} {% endblock %} {% block extra_js %}
+<script src="{% static 'core/js/script.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends "base.html" %} {% load static %} {% block title %}Common
+Cybersecurity Threats{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero3">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Common Cybersecurity Threats</h1>
+    <p class="lead">
+      Stay informed about prevalent cyber threats and how to mitigate them
+      effectively.
+    </p>
+  </div>
+</section>
+<!-- Threats Overview -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-5">Key Cyber Threats</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <!-- Phishing -->
+      <div class="col">
+        <div class="card h-100 text-center hover-card">
+          <img
+            src="{% static 'core/images/phishing.png' %}"
+            class="card-img-top mx-auto mt-4"
+            alt="Phishing Icon"
+            style="width: 60px"
+          />
+          <div class="card-body">
+            <h5 class="card-title">Phishing Attacks</h5>
+            <p class="card-text">
+              Deceptive messages tricking users into revealing sensitive
+              information.
+            </p>
+            <a
+              href="https://www.ncsc.gov.uk/guidance/phishing"
+              class="btn btn-outline-primary btn-sm"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- Ransomware -->
+      <div class="col">
+        <div class="card h-100 text-center hover-card">
+          <img
+            src="{% static 'core/images/ransomware.png' %}"
+            class="card-img-top mx-auto mt-4"
+            alt="Ransomware Icon"
+            style="width: 60px"
+          />
+          <div class="card-body">
+            <h5 class="card-title">Ransomware</h5>
+            <p class="card-text">
+              Malware that encrypts data, demanding payment for decryption.
+            </p>
+            <a
+              href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks"
+              class="btn btn-outline-primary btn-sm"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- Malware -->
+      <div class="col">
+        <div class="card h-100 text-center hover-card">
+          <img
+            src="{% static 'core/images/malware.png' %}"
+            class="card-img-top mx-auto mt-4"
+            alt="Malware Icon"
+            style="width: 60px"
+          />
+          <div class="card-body">
+            <h5 class="card-title">Malware</h5>
+            <p class="card-text">
+              Malicious software designed to damage or disrupt systems.
+            </p>
+            <a
+              href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks"
+              class="btn btn-outline-primary btn-sm"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- DDoS -->
+      <div class="col">
+        <div class="card h-100 text-center hover-card">
+          <img
+            src="{% static 'core/images/ddos.png' %}"
+            class="card-img-top mx-auto mt-4"
+            alt="DDoS Icon"
+            style="width: 60px"
+          />
+          <div class="card-body">
+            <h5 class="card-title">DDoS Attacks</h5>
+            <p class="card-text">
+              Distributed Denial of Service attacks overwhelm systems with
+              traffic.
+            </p>
+            <a
+              href="https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection"
+              class="btn btn-outline-primary btn-sm"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- Insider Threats -->
+      <div class="col">
+        <div class="card h-100 text-center hover-card">
+          <img
+            src="{% static 'core/images/insider.png' %}"
+            class="card-img-top mx-auto mt-4"
+            alt="Insider Threats Icon"
+            style="width: 60px"
+          />
+          <div class="card-body">
+            <h5 class="card-title">Insider Threats</h5>
+            <p class="card-text">
+              Threats originating from within the organization, often from
+              employees.
+            </p>
+            <a
+              href="https://www.ncsc.gov.uk/guidance/reducing-data-exfiltration-by-malicious-insiders"
+              class="btn btn-outline-primary btn-sm"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- SQL Injection -->
+      <div class="col">
+        <div class="card h-100 text-center hover-card">
+          <img
+            src="{% static 'core/images/sqlinject.png' %}"
+            class="card-img-top mx-auto mt-4"
+            alt="SQL Injection Icon"
+            style="width: 60px"
+          />
+          <div class="card-body">
+            <h5 class="card-title">SQL Injection</h5>
+            <p class="card-text">
+              Attacks that exploit vulnerabilities in database queries to
+              manipulate data.
+            </p>
+            <a
+              href="https://www.ncsc.gov.uk/collection/securing-http-based-apis/4-input-validation"
+              class="btn btn-outline-primary btn-sm"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Video Demonstration -->
+<section class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Understanding Cyber Threats</h2>
+    <div class="ratio ratio-16x9">
+      <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/lCH7rta13wo?si=agDUwoIf1IRKbGJY"
+        title="Understanding Cyber Threats"
+        frameborder="0"
+        allow="accelerometer; autoplay; 
+      clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 text-center">
+  <div class="container">
+    <h3>Ready to Enhance Your Cybersecurity Posture?</h3>
+    <p>
+      Explore our response guide to learn how to effectively handle cyber
+      incidents.
+    </p>
+    <a href="{% url 'tools_resources' %}" class="btn btn-primary btn-lg mt-3"
+      >Go to Tools & Resources</a
+    >
+  </div>
+</section>
+
+{% endblock %}

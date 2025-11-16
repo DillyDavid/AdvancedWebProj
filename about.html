@@ -1,0 +1,184 @@
+{% extends "base.html" %} {% block title %}About Us - Cyber IR Hub{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<div class="hero7 py-5 bg-light text-center mb-4">
+  <div class="container">
+    <h1 class="display-4 fw-bold">About Cyber IR Hub</h1>
+    <p class="lead">
+      Empowering users and organizations with practical cybersecurity incident
+      response knowledge and tools.
+    </p>
+  </div>
+</div>
+
+<!-- About Us Section -->
+<div class="about-section text-center mb-5">
+  <div class="container">
+    <h2>Our Mission</h2>
+    <p class="mt-4">
+      Cyber IR Hub was founded with the vision to make cybersecurity incident
+      response accessible and understandable to all. Our mission is to empower
+      users and organizations with the knowledge and tools needed to respond
+      effectively to cyber threats. From small startups to enterprise
+      environments, we deliver resources that support preparedness, detection,
+      response, and recovery. Join us in building a more resilient digital
+      community.
+    </p>
+  </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="section mb-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq1">
+          <button
+            class="accordion-button"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#answer1"
+          >
+            What is a cybersecurity incident?
+          </button>
+        </h2>
+        <div
+          id="answer1"
+          class="accordion-collapse collapse show"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            A cybersecurity incident is any event that threatens the
+            confidentiality, integrity, or availability of digital information
+            or systems.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq2">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#answer2"
+          >
+            How do I report a cyber incident?
+          </button>
+        </h2>
+        <div
+          id="answer2"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            You should report incidents to your organization's IT/security team
+            immediately. For major incidents, national agencies like CISA or
+            local cyber crime units may be contacted.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq3">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#answer3"
+          >
+            What should I do if I get a phishing email?
+          </button>
+        </h2>
+        <div
+          id="answer3"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Do not click any links. Report the email to your IT department and
+            delete it from your inbox.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq4">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#answer4"
+          >
+            Is antivirus software enough to protect my computer?
+          </button>
+        </h2>
+        <div
+          id="answer4"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqAccordion"
+        >
+          <div class="accordion-body">
+            Antivirus is a good start, but a comprehensive approach includes
+            firewalls, regular updates, backups, and user training.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Section -->
+<div class="contact-section mb-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Contact Us</h2>
+    <p class="text-center">
+      Do you want to join our community or want to get in touch? We'd love to
+      have you on board.
+    </p>
+    <form class="row g-3 mt-4">
+      <div class="col-md-6">
+        <label for="firstName" class="form-label">First Name</label>
+        <input type="text" class="form-control" id="firstName" required />
+      </div>
+      <div class="col-md-6">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input type="text" class="form-control" id="lastName" required />
+      </div>
+      <div class="col-12">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" required />
+      </div>
+      <div class="col-12">
+        <label for="profile" class="form-label">Tell us about yourself</label>
+        <textarea
+          class="form-control"
+          id="profile"
+          rows="4"
+          placeholder="Share your story..."
+          required
+        ></textarea>
+      </div>
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary">Submit Profile</button>
+      </div>
+      <div class="col-12 text-center mt-3">
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdJ1p0Ec3voD-eCB6Wk-GiJIWb0sv5FTg_sb1jpQuxhMtyfFQ/viewform?usp=dialog"
+          target="_blank"
+          class="btn btn-outline-success"
+        >
+          Take Our User Experience Survey
+        </a>
+      </div>
+    </form>
+    <div class="mt-5 text-center">
+      <p><strong>Email: </strong><a href="#"> support@cyberirhub.org </a></p>
+      <p>
+        <strong>Follow us:</strong>
+        <a href="#" class="mx-2">X-Twitter</a>
+        <a href="#" class="mx-2">LinkedIn</a>
+        <a href="#" class="mx-2">Facebook-Meta</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

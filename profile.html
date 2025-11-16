@@ -1,0 +1,403 @@
+{% extends "base.html" %} {% load static %} {% block title %}Profile - {{
+user.username }}{% endblock %} {% block content %}
+<!-- Profile Hero Section -->
+<section class="hero7">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto text-center text-white">
+        <div class="profile-avatar mb-3">
+          <i class="fas fa-user-circle fa-5x"></i>
+        </div>
+        <h1 class="display-5 fw-bold">
+          Welcome, {{ user.first_name|default:user.username }}!
+        </h1>
+        <p class="lead">
+          Manage your case studies, uploads, and cybersecurity resources
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Profile Dashboard -->
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <!-- Profile Sidebar -->
+      <div class="col-lg-4 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            <div class="profile-avatar mb-3">
+              <i class="fas fa-user-circle fa-4x text-primary"></i>
+            </div>
+            <h5 class="fw-bold">{{ user.first_name }} {{ user.last_name }}</h5>
+            <p class="text-muted mb-3">@{{ user.username }}</p>
+            <p class="text-muted">{{ user.email }}</p>
+
+            <div class="row text-center mt-4">
+              <div class="col-4">
+                <h6 class="fw-bold text-primary">
+                  {{ user_stats.case_studies_count }}
+                </h6>
+                <small class="text-muted">Case Studies</small>
+              </div>
+              <div class="col-4">
+                <h6 class="fw-bold text-success">
+                  {{ user_stats.approved_case_studies }}
+                </h6>
+                <small class="text-muted">Approved</small>
+              </div>
+              <div class="col-4">
+                <h6 class="fw-bold text-warning">
+                  {{ user_stats.pending_case_studies }}
+                </h6>
+                <small class="text-muted">Pending</small>
+              </div>
+            </div>
+
+            <hr />
+
+            <div class="mb-3">
+              <small class="text-muted">Role:</small>
+              <span class="badge bg-primary">{{ user_stats.role }}</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <a href="{% url 'feedback' %}" class="btn btn-primary">
+                <i class="fas fa-comment me-2"></i>Send Feedback
+              </a>
+              <a href="{% url 'tools_resources' %}" class="btn btn-success">
+                <i class="fas fa-tools me-2"></i>Browse Tools
+              </a>
+              <a href="#" class="btn btn-outline-secondary">
+                <i class="fas fa-edit me-2"></i>Edit Profile
+              </a>
+              <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+                <i class="fas fa-sign-out-alt me-2"></i>Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+          <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100 hover-card">
+              <div class="card-body text-center">
+                <i class="fas fa-comment fa-3x text-success mb-3"></i>
+                <h5 class="fw-bold">Send Feedback</h5>
+                <p class="text-muted">Share your thoughts and suggestions</p>
+                <a href="{% url 'feedback' %}" class="btn btn-success">
+                  <i class="fas fa-paper-plane me-2"></i>Send Now
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100 hover-card">
+              <div class="card-body text-center">
+                <i class="fas fa-tools fa-3x text-primary mb-3"></i>
+                <h5 class="fw-bold">Browse Tools</h5>
+                <p class="text-muted">
+                  Explore cybersecurity tools and resources
+                </p>
+                <a href="{% url 'tools_resources' %}" class="btn btn-primary">
+                  <i class="fas fa-eye me-2"></i>Browse Now
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="card border-0 shadow-sm h-100 hover-card">
+              <div class="card-body text-center">
+                <i class="fas fa-brain fa-3x text-warning mb-3"></i>
+                <h5 class="fw-bold">Quiz Simulator</h5>
+                <p class="text-muted">Test your cybersecurity knowledge</p>
+                <a href="{% url 'simulator' %}" class="btn btn-warning">
+                  <i class="fas fa-play me-2"></i>Start Quiz
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User's Activity Summary -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+              <i class="fas fa-chart-bar me-2"></i>My Activity Summary
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row text-center">
+              <div class="col-md-3 mb-3">
+                <div class="card bg-light border-0">
+                  <div class="card-body">
+                    <i class="fas fa-file-upload fa-2x text-primary mb-2"></i>
+                    <h6 class="fw-bold">{{ user_stats.case_studies_count }}</h6>
+                    <small class="text-muted">Total Case Studies</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="card bg-light border-0">
+                  <div class="card-body">
+                    <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                    <h6 class="fw-bold">
+                      {{ user_stats.approved_case_studies }}
+                    </h6>
+                    <small class="text-muted">Approved Studies</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="card bg-light border-0">
+                  <div class="card-body">
+                    <i class="fas fa-brain fa-2x text-warning mb-2"></i>
+                    <h6 class="fw-bold">{{ user_stats.quiz_attempts }}</h6>
+                    <small class="text-muted">Quiz Attempts</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 mb-3">
+                <div class="card bg-light border-0">
+                  <div class="card-body">
+                    <i class="fas fa-trophy fa-2x text-info mb-2"></i>
+                    <h6 class="fw-bold">{{ user_stats.best_quiz_score }}%</h6>
+                    <small class="text-muted">Best Score</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Performance -->
+        {% if user_stats.quiz_attempts > 0 %}
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">
+              <i class="fas fa-brain me-2"></i>Quiz Performance
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <div class="text-center">
+                  <h6 class="text-muted">Average Score</h6>
+                  <h4 class="fw-bold text-warning">
+                    {{ user_stats.average_quiz_score }}%
+                  </h4>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="text-center">
+                  <h6 class="text-muted">Best Score</h6>
+                  <h4 class="fw-bold text-success">
+                    {{ user_stats.best_quiz_score }}%
+                  </h4>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="text-center">
+                  <h6 class="text-muted">Total Attempts</h6>
+                  <h4 class="fw-bold text-info">
+                    {{ user_stats.quiz_attempts }}
+                  </h4>
+                </div>
+              </div>
+            </div>
+
+            {% if latest_attempt %}
+            <div class="alert alert-info">
+              <strong>Latest Attempt:</strong>
+              Scored {{ latest_attempt.percentage_score }}% ({{
+              latest_attempt.score }}/{{ latest_attempt.total_questions }}) on
+              {{ latest_attempt.completed_at|date:"M d, Y H:i" }}
+            </div>
+            {% endif %}
+
+            <h6 class="fw-bold mb-3">Recent Quiz History</h6>
+            {% if quiz_attempts %}
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                    <th>Time Taken</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for attempt in quiz_attempts %}
+                  <tr>
+                    <td>{{ attempt.completed_at|date:"M d, H:i" }}</td>
+                    <td>{{ attempt.score }}/{{ attempt.total_questions }}</td>
+                    <td>
+                      <span
+                        class="badge {% if attempt.percentage_score >= 80 %}bg-success{% elif attempt.percentage_score >= 60 %}bg-warning{% else %}bg-danger{% endif %}"
+                      >
+                        {{ attempt.percentage_score }}%
+                      </span>
+                    </td>
+                    <td>{{ attempt.time_taken }} mins</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% endif %}
+
+            <div class="text-center mt-3">
+              <a href="{% url 'simulator' %}" class="btn btn-warning">
+                <i class="fas fa-redo me-2"></i>Take Another Quiz
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- My Case Studies -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0">
+              <i class="fas fa-file-alt me-2"></i>My Case Studies
+            </h5>
+          </div>
+          <div class="card-body">
+            {% if user_case_studies %}
+            <div class="row">
+              {% for case_study in user_case_studies %}
+              <div class="col-md-6 mb-3">
+                <div class="card border-0 bg-light">
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-start mb-2"
+                    >
+                      <h6 class="fw-bold mb-1">{{ case_study.title }}</h6>
+                      {% if case_study.is_approved %}
+                      <span class="badge bg-success">Approved</span>
+                      {% else %}
+                      <span class="badge bg-warning">Pending</span>
+                      {% endif %}
+                    </div>
+                    <p class="text-muted small mb-2">
+                      {{ case_study.description|truncatewords:15 }}
+                    </p>
+                    <small class="text-muted">
+                      <i class="fas fa-calendar me-1"></i>{{
+                      case_study.uploaded_at|date:"M d, Y" }}
+                    </small>
+                    {% if case_study.is_approved %}
+                    <div class="mt-2">
+                      <a
+                        href="{{ case_study.file.url }}"
+                        class="btn btn-sm btn-outline-primary"
+                        target="_blank"
+                      >
+                        <i class="fas fa-eye me-1"></i>View
+                      </a>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+              <i class="fas fa-file-upload fa-3x text-muted mb-3"></i>
+              <h6 class="text-muted">No case studies uploaded yet</h6>
+              <p class="text-muted">
+                Upload your first case study to share with the community!
+              </p>
+              <a href="{% url 'tools_resources' %}" class="btn btn-primary">
+                <i class="fas fa-upload me-2"></i>Upload Case Study
+              </a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card shadow-sm">
+          <div class="card-header bg-info text-white">
+            <h5 class="mb-0">
+              <i class="fas fa-clock me-2"></i>Recent Activity
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="activity-item d-flex align-items-center mb-3">
+              <div class="activity-icon me-3">
+                <i class="fas fa-user-plus text-success"></i>
+              </div>
+              <div>
+                <strong>Account Created</strong>
+                <br />
+                <small class="text-muted"
+                  >{{ user.date_joined|date:"F d, Y" }}</small
+                >
+              </div>
+            </div>
+
+            <div class="activity-item d-flex align-items-center mb-3">
+              <div class="activity-icon me-3">
+                <i class="fas fa-sign-in-alt text-primary"></i>
+              </div>
+              <div>
+                <strong>Profile Accessed</strong>
+                <br />
+                <small class="text-muted"
+                  >{{ user.last_login|date:"F d, Y"|default:"Today" }}</small
+                >
+              </div>
+            </div>
+
+            <div class="activity-item d-flex align-items-center mb-3">
+              <div class="activity-icon me-3">
+                <i class="fas fa-file-upload text-info"></i>
+              </div>
+              <div>
+                <strong
+                  >Case Studies: {{ user_stats.case_studies_count }}
+                  uploaded</strong
+                >
+                <br />
+                <small class="text-muted"
+                  >{{ user_stats.approved_case_studies }} approved, {{
+                  user_stats.pending_case_studies }} pending review</small
+                >
+              </div>
+            </div>
+
+            <div class="text-center py-3">
+              <p class="text-muted mb-3">
+                <i class="fas fa-lightbulb me-2"></i>
+                Explore our cybersecurity resources to enhance your knowledge!
+              </p>
+              <div class="d-flex gap-2 justify-content-center">
+                <a
+                  href="{% url 'common_threats' %}"
+                  class="btn btn-sm btn-outline-warning"
+                >
+                  <i class="fas fa-shield-alt me-1"></i>Threats
+                </a>
+                <a
+                  href="{% url 'tools_resources' %}"
+                  class="btn btn-sm btn-outline-primary"
+                >
+                  <i class="fas fa-tools me-1"></i>Tools
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
